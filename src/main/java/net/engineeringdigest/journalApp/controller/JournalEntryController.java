@@ -18,16 +18,23 @@ import java.util.*;
 import java.util.stream.Collectors;
 
 @RestController
+//adds @ResponseBody to all methods, and wraps/ serialize the output of methods to JSON
+//handles incoming HTTP requests using REST API (instruction for state transfer)
 @RequestMapping("/journal")
 @Tag(name = "Journal APIs")
 public class JournalEntryController {
 
     @Autowired
+    //if we autowire a interface in spring boot and ioc has multiple beans implementing that interface, FAIL
+    //USE @Primary / @Quantifier()
+    //DEPENDENCY INJECTION, ASK FOR AN INSTANCE OF (A COMPONENT) CLASS/ DEFAULT IMPLEMENTATION (BY SPRING) OF INTERFACE FROM IOC CONTAINER
+    //ALSO ACHIEVED BY CREATING A CONSTRUCTOR WITH DEPENDENCY AS PARAMETER
     private JournalEntryService journalEntryService;
 
     @Autowired
     private UserService userService;
 
+    //ENDPOINTS
     @GetMapping
     @Operation(summary = "Get all journal entries of a user")
     public ResponseEntity<?> getAllJournalEntriesOfUser() {
@@ -42,6 +49,9 @@ public class JournalEntryController {
     }
 
     @PostMapping
+    //TAKES IN A JournalEntry JSON WHILE POSTING, JSON CONTAINS ALL FIELDS EXCEPT ID MAY HAVE ID
+    //EVERY DOCUMENT IN COLLECTION HAS THESE FIELDS + _class, IF id is not given mongodb assigns an objectid irrespective of type of id
+    //ALL IDs are maps to unique documents
     public ResponseEntity<JournalEntry> createEntry(@RequestBody JournalEntry myEntry) {
         try {
             Authentication authentication = SecurityContextHolder.getContext().getAuthentication();

@@ -27,8 +27,9 @@ public class JournalApplication {
         SpringApplication.run(JournalApplication.class, args);
     }
 
-    @Bean
-    public PlatformTransactionManager falana(MongoDatabaseFactory dbFactory){
+    @Bean //USED INSIDE @Configuration, method level, similar to @Component, store in IOC
+    //a bean is a configuration entry that tells a software framework how to create, configure, and manage a specific Java object, USED FOR LOSE COUPLING VIA DI
+    public PlatformTransactionManager falana(MongoDatabaseFactory dbFactory){ //--> SimpleMongoClientDatabaseFactory using config from "Application properties"
         return new MongoTransactionManager(dbFactory);
     }
     @Bean

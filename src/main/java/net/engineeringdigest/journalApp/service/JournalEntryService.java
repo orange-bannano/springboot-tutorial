@@ -28,7 +28,8 @@ public class JournalEntryService {
 
 
 
-    @Transactional
+    @Transactional //either the whole code runs successfully or if it does not, things are rolled back
+    //requires @EnableTransactionManagement in main Application and mongoDB must be replicable, ATOMICITY, ISOLATION
     public void saveEntry(JournalEntry journalEntry, String userName) {
         try {
             User user = userService.findByUserName(userName);

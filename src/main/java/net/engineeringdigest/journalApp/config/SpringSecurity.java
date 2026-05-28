@@ -19,12 +19,13 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 
 import javax.swing.text.html.HTML;
 
-@Configuration
+@Configuration //equillant to XML configuration files in java, indicates that the objects of the class to contain definitions of beans
 @EnableWebSecurity
 public class SpringSecurity extends WebSecurityConfigurerAdapter {
 
     @Autowired
     private UserDetailsServiceImpl userDetailsService;
+    //STANDARDIZE THE "USER" TO FIT INTO FRAMEWORK
 
     @Autowired
     private JwtFilter jwtFilter;
@@ -36,6 +37,8 @@ public class SpringSecurity extends WebSecurityConfigurerAdapter {
                 .antMatchers("/admin/**").hasRole("ADMIN")
                 .anyRequest().permitAll();
         http.sessionManagement().sessionCreationPolicy(SessionCreationPolicy.STATELESS).and().csrf().disable();
+        //.csrf().disable() TELLS TO NOT USE CSRF TOKEN WHILE AUTH, CSRF TOKEN (EMBEDDED TO WEBSITE'S FORM) IS CRUCIAL WHEN MALICIOUS TRY TO COPY SESSION COOKIE.
+        //.sessionManagement().sessionCreationPolicy(SessionCreationPolicy.STATELESS) MAKE STATELESS, NO JSESSIONID CREATED.
         http.addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
     }
 
